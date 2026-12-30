@@ -33,7 +33,7 @@ router.post('/', async (req, res) => {
       })
     }
 
-    const existingProject = await Project.findOne({ projectPath })
+    const existingProject = await Project.findOne({ path: projectPath })
 
     if (existingProject) {
       return res.status(409).json({
@@ -43,8 +43,8 @@ router.post('/', async (req, res) => {
     }
 
     const project = await Project.create({
-      projectName,
-      projectPath,
+      name: projectName,
+      path: projectPath,
       technology
     })
 

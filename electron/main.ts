@@ -132,22 +132,6 @@ async function detectTechnologies(projectPath: string): Promise<string[]> {
   return technologies
 }
 
-function getTechnologyKey(technology?: string): string | null {
-  const technologyMap: Record<string, string> = {
-    React: 'node',
-    '.NET': 'dotnet',
-    PHP: 'php',
-    Python: 'python'
-  }
-
-  if (!technology) {
-    return null
-  }
-
-  return technologyMap[technology] || null
-}
-
-
 
 // Scan selected project
 async function scanProject(projectPath: string): Promise<ScanResult[]> {

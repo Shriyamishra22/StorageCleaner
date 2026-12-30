@@ -60,8 +60,7 @@ function App() {
     { name: 'Dashboard', icon: '⌂' },
     { name: 'My Projects', icon: '▣' },
     { name: 'Scanner', icon: '⌕' },
-    { name: 'Cleanup History', icon: '◷' },
-    { name: 'Settings', icon: '⚙' }
+    { name: 'Cleanup History', icon: '◷' }
   ]
 
   // Format file size
@@ -323,9 +322,9 @@ function App() {
       const folderPaths = await window.electronAPI.selectFolder()
 
       if (folderPaths.length > 0) {
-        setSelectedFolders(folderPaths)
-        setScanResults([])
-        setSelectedPaths([])
+        setSelectedFolders(prev =>
+          Array.from(new Set([...prev, ...folderPaths]))
+        )
       }
     } catch (error) {
       console.error('Folder selection error:', error)
@@ -1180,23 +1179,6 @@ function App() {
 
               </div>
             </section>
-          </div>
-        )}
-
-        {/* Settings */}
-        {activePage === 'Settings' && (
-          <div className="placeholder-page">
-            <div className="placeholder-icon">⚙</div>
-            <h2>Settings</h2>
-            <p>
-              Settings features will be added in the next development step.
-            </p>
-            <button
-              className="primary-button"
-              onClick={() => setActivePage('Dashboard')}
-            >
-              Back to Dashboard
-            </button>
           </div>
         )}
 

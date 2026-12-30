@@ -9,7 +9,15 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
   </React.StrictMode>,
 )
 
+declare global {
+  interface Window {
+    ipcRenderer?: {
+      on: (channel: string, listener: (event: unknown, message: unknown) => void) => void
+    }
+  }
+}
+
 // Use contextBridge
-window.ipcRenderer.on('main-process-message', (_event, message) => {
+window.ipcRenderer?.on('main-process-message', (_event: unknown, message: unknown) => {
   console.log(message)
 })
